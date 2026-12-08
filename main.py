@@ -7,16 +7,11 @@ Dependencies: pandas, altair
 import altair as alt
 import pandas as pd
 
-# ==========================================
-# 1. LOAD AND INSPECT DATASET
-# ==========================================
+# Load Dataset
 csv_path = "team_box.csv"
 df_raw = pd.read_csv(csv_path)
 
-# ==========================================
-# 2. DATA PROCESSING & AGGREGATION
-# ==========================================
-# Aggregate game-by-game records into team-season summary statistics
+# Processing/Aggregation
 summary = (
     df_raw.groupby(
         [
@@ -41,12 +36,11 @@ summary = (
     .reset_index()
 )
 
-# Filter for full Division I seasons (>= 20 games, seasons 2018-2026)
+# Filter for full Division I seasons
 summary = summary[
     (summary["games"] >= 20) & (summary["season"] >= 2018)
 ].copy()
 
-# Compute derived analytical metrics
 summary["losses"] = summary["games"] - summary["wins"]
 summary["record"] = (
     summary["wins"].astype(str) + "-" + summary["losses"].astype(str)
@@ -63,18 +57,16 @@ summary["team_label"] = (
     summary["team_short_display_name"] + " (" + summary["record"] + ")"
 )
 
-# ==========================================
-# 3. INTERACTIVE CONTROLS & SELECTION
-# ==========================================
+# Creating the interactivity
 available_seasons = sorted(summary["season"].unique().tolist(), reverse=True)
 
-# 1. Dropdown widget
+# Dropdown widget
 season_dropdown = alt.binding_select(
     options=available_seasons,
     name="Choose NCAA Season: "
 )
 
-# 2. Interactive scalar parameter with default value
+# Scalar Parameter
 season_param = alt.param(
     name="selected_season",
     value=2024,
@@ -92,11 +84,9 @@ base = (
     .transform_filter(alt.datum.rank <= 16)
 )
 
-# ==========================================
-# 4. CHART LAYERS (DUMBBELL SPREAD ENCODING)
-# ==========================================
+# Charting layers
 
-# Layer 1: The Connecting Bar (The Dominance Gap)
+# Dominance Gap Layer
 gap_bars = base.mark_rule(size=6, color="#94a3b8").encode(
     y=alt.Y(
         "team_label:N",
@@ -111,7 +101,7 @@ gap_bars = base.mark_rule(size=6, color="#94a3b8").encode(
     x2="ppg:Q",
 )
 
-# Layer 2: Defensive Points Allowed Marker (Red)
+# Defensive Points allowed layer
 defense_points = base.mark_circle(size=130, color="#ef4444").encode(
     y=alt.Y(
         "team_label:N",
@@ -126,7 +116,7 @@ defense_points = base.mark_circle(size=130, color="#ef4444").encode(
     ],
 )
 
-# Layer 3: Offensive Points Scored Marker (Green)
+# Offensive Points scored Layer
 offense_points = base.mark_circle(size=130, color="#10b981").encode(
     y=alt.Y(
         "team_label:N",
@@ -160,9 +150,7 @@ margin_text = base.mark_text(
     text=alt.Text("margin:Q", format="+.1f"),
 )
 
-# ==========================================
-# 5. COMPOSE AND EXPORT DASHBOARD (Altair 5)
-# ==========================================
+# Exporting part
 final_chart = (
     (gap_bars + defense_points + offense_points + margin_text)
     .add_params(season_param)
