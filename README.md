@@ -2,7 +2,7 @@
  
 A Python data analysis project that explores NCAA Women's Basketball game results across multiple seasons, finds the most lopsided matchups (largest point differentials) in each season, and visualizes how those gaps compare over time.
  
-<!-- adding photo here in a sec -->
+<img width="1190" height="718" alt="Screenshot 2026-12-08 022443" src="https://github.com/user-attachments/assets/1e1996cf-86d8-41ea-8bd4-f86e1e567a1f" />
  
 ## What it does
  
