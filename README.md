@@ -6,10 +6,10 @@ A Python data analysis project that explores NCAA Women's Basketball game result
  
 ## What it does
  
-- Loads NCAA Women's Basketball game data from several seasons
-- Calculates the point difference (winning score minus losing score) for every game
-- Finds the biggest point gaps in each season
-- Plots the results so trends across seasons are easy to compare
+- Loads team box score data from team_box.csv across the 2018–2026 seasons
+- Calculates each team's points per game, points allowed per game, and average scoring margin
+- Ranks the top 16 teams by scoring margin for each season
+- Builds an interactive Altair chart with a season dropdown to compare the gaps
  
 ## Questions it answers
  
